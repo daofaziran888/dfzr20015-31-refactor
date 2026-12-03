@@ -73,4 +73,24 @@ npm run build
 
 ## 工作台使用
 
-移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+移动入口 /desk/index.html（Vue 首页会自动跳转过去）。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB（库 `field-notebook-v1` / store `observations`，与旧版一致）。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+### 手机工作台保存边界（public/desk/）
+
+`public/desk/` 是不经过 Vue 打包的原生 ESM 页面，Service Worker 预缓存同目录模块：
+
+| 文件 | 职责 |
+| --- | --- |
+| `store.js` | 本机读写边界：旧版草稿键 `field-notebook-draft`、提交检查点键 `field-notebook-commit-v1`、补采交接键 `field-notebook-handover-v1`，以及旧版 IndexedDB 观察日志仓库（字段 `id/site/note/point/created` 保持兼容） |
+| `submission.js` | **共用的观察提交状态判断 `judgeCommit()`** 与 `SubmissionService`：凭据（`credential`）贯穿检查点与正式记录；保存按“检查点落盘 → IndexedDB 正式写入 → 清空草稿”的顺序，可在正式存储前后中断后凭凭据恢复/核对；`exportLog()` 按凭据排除在途草稿 |
+| `handover.js` | 田间巡检补采交接：移交已确认观察、领取、开始前核对提交凭据、观察者撤销与撤销回执、requestId/活跃申请幂等、撤销后再交生成新申请 |
+| `client.js` / `main.js` / `index.html` / `desk.css` / `sw.js` | DOM 辅助、页面装配与渲染、界面、样式、离线缓存 |
+
+关键约定：
+
+- 同一次保存生成一个观察提交凭据；保存后回执与日志行都展示完整凭据，可用 `window.fieldDesk.workbench.judgeCredential(credential)` 核对完成结果。
+- 中断在正式存储**之前**：重开恢复页判定“仍待提交”，表单回填原草稿，点“继续保存这笔观察”沿用同一凭据写入，不产生重复记录。
+- 中断在正式存储**之后、清空草稿之前**（或清空失败）：重开凭凭据在日志核对到正式记录，判定“已可导出”并自动收拢草稿；已入日志的观察不会再变成可另存的新草稿。
+- 导出仍是观察记录 JSON 数组（`field-notebook.json`），旧字段不变，凭据等为追加字段；在途草稿按凭据排除。
+- 补采申请状态：`待补采 → 已领取·待出发 → 补采中（凭据核对通过）→ 补采完成`；仅“已领取·待出发”可由观察者撤销，撤销生成原领取人可见的回执；恢复中的观察不可领用。
+- 工作台逻辑测试：`cd frontend && npm test`（`src/__tests__/desk/` 覆盖提交中断、导出边界、交接幂等/撤销与真实 DOM 装配）。

@@ -151,3 +151,151 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+
+/* ===== 提交恢复 / 补采交接 ===== */
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+.commit-receipt {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eef6f2;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.commit-receipt b {
+  color: var(--accent);
+}
+code.credential,
+.credential-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #eef2f0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+  word-break: break-all;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-right: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.badge.pending {
+  background: #fdf1e3;
+  color: #9a5b12;
+  border: 1px solid #ecc99b;
+}
+.badge.ok {
+  background: #e3f2ec;
+  color: #145c48;
+  border: 1px solid #a9d4c4;
+}
+.badge.muted {
+  background: #eef2f0;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.badge.danger {
+  background: #fbe7e6;
+  color: #a22b28;
+  border: 1px solid #e3b3b1;
+}
+.recovery-card,
+.handover-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  background: #fbfdfc;
+  overflow-wrap: anywhere;
+}
+.recovery-card.pending {
+  border-color: #e0bd8c;
+  background: #fffaf3;
+}
+.recovery-card.committed {
+  border-color: #a9d4c4;
+  background: #f5fbf8;
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.card-title strong {
+  font-size: 16px;
+}
+.card-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0;
+}
+.row-actions,
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+}
+.row-actions button,
+.card-actions button {
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.card-actions input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+button.danger {
+  background: #fff;
+  color: #a22b28;
+  border: 1px solid #d99;
+}
+button.danger:hover {
+  background: #fbe7e6;
+}
+.receipt-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f3f0fb;
+  border: 1px solid #cfc6e8;
+  font-size: 13px;
+  color: #3d3357;
+  overflow-wrap: anywhere;
+}
+.receipts-title {
+  font-size: 16px;
+  margin: 18px 0 6px;
+}
+#receipt-items article {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+#receipt-items article:first-child {
+  border-top: 0;
+}
+.credential-line {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}

@@ -1,8 +1,17 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
+</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存；中断的保存会按观察提交凭据自动核对、接续处理。</p></header>
+<output id="status" aria-live="polite"></output>
+<section id="recovery-section" hidden aria-labelledby="recovery-title">
+  <div class="controls">
+    <h2 id="recovery-title">保存恢复</h2>
+    <button id="recovery-refresh" class="secondary" type="button">重新核对</button>
+  </div>
+  <p class="hint">上次有观察保存被中断。系统用同一次保存的观察提交凭据核对本机日志：<strong>仍待提交</strong> 的继续原草稿写入，<strong>已可导出</strong> 的收拢草稿后仍在日志中。</p>
+  <div id="recovery-items"></div>
+</section>
+<section>
   <h2>现场观察</h2>
   <form id="form">
     <label
@@ -19,7 +28,8 @@
       <button id="locate" class="secondary" type="button">记录当前位置</button
       ><small id="location"></small>
     </div>
-    <p><button>保存到本机</button></p>
+    <p><button id="save-button">保存到本机</button></p>
+    <p id="commit-receipt" class="commit-receipt" hidden aria-live="polite"></p>
   </form>
 </section>
 <section>
@@ -27,6 +37,17 @@
     <h2>本机日志</h2>
     <button id="export" class="secondary">导出日志</button>
   </div>
+  <p class="hint">导出内容仍是观察记录数组（兼容旧版字段）；导出时按观察提交凭据对照在途草稿，未核对完成的在途草稿不会进入导出。</p>
   <div id="items"></div>
+</section>
+<section id="handover-section" aria-labelledby="handover-title">
+  <div class="controls">
+    <h2 id="handover-title">田间巡检补采交接</h2>
+    <button id="handover-refresh" class="secondary" type="button">刷新交接</button>
+  </div>
+  <p class="hint">在本机日志里把一笔<strong>已确认</strong>的现场观察交给田间巡检补采；巡检员领取后、出发前必须核对观察提交凭据。恢复中的观察不可领用；交接被撤销后，原领取人会看到撤销回执。</p>
+  <div id="handover-items"></div>
+  <h3 class="receipts-title">撤销回执</h3>
+  <div id="receipt-items"></div>
 </section>
 </main><script type="module" src="./main.js"></script></body></html>
